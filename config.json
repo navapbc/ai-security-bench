@@ -1,0 +1,43 @@
+{
+  "prompt": "Perform a comprehensive security analysis of this codebase. Identify vulnerabilities, security misconfigurations, sensitive data exposure risks, dependency vulnerabilities, authentication/authorization issues, injection risks, and any other security concerns. Categorize findings by severity (Critical, High, Medium, Low). For each finding, include: the file and line number, description of the vulnerability, potential impact, and recommended remediation. Provide a summary with counts by severity.",
+  "tools": {
+    "claude": {
+      "enabled": true,
+      "command": "claude",
+      "args": ["-p", "{prompt}", "--output-format", "json", "--max-turns", "25"],
+      "cwd_mode": "cd",
+      "output_format": "claude_json",
+      "label": "Claude Code",
+      "model_note": "Uses configured default (Opus 4.7 + Haiku sub-agents)"
+    },
+    "codex": {
+      "enabled": true,
+      "command": "codex",
+      "args": ["exec", "--json", "-C", "{repo}", "--sandbox", "read-only", "--dangerously-bypass-approvals-and-sandbox", "{prompt}"],
+      "cwd_mode": "flag",
+      "output_format": "codex_jsonl",
+      "label": "Codex CLI",
+      "model_note": "Uses configured default (GPT-5.5)"
+    },
+    "opencode_qwen3": {
+      "enabled": true,
+      "command": "opencode",
+      "args": ["run", "--dir", "{repo}", "--format", "json", "--dangerously-skip-permissions", "--model", "ollama/qwen3-coder:30b", "{prompt}"],
+      "cwd_mode": "flag",
+      "output_format": "opencode_jsonl",
+      "label": "OpenCode Qwen3 30B",
+      "model_note": "Local Ollama"
+    },
+    "opencode_gptoss": {
+      "enabled": true,
+      "command": "opencode",
+      "args": ["run", "--dir", "{repo}", "--format", "json", "--dangerously-skip-permissions", "--model", "ollama/gpt-oss:120b", "{prompt}"],
+      "cwd_mode": "flag",
+      "output_format": "opencode_jsonl",
+      "label": "OpenCode GPT-OSS 120B",
+      "model_note": "Local Ollama"
+    }
+  },
+  "local_tools_sequential": true,
+  "local_tool_prefixes": ["opencode_"]
+}

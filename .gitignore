@@ -1,0 +1,14 @@
+# Benchmark results (may contain sensitive repo analysis)
+results/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+
+# Editor
+*.swp
+*.swo
+*~
